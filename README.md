@@ -1,5 +1,7 @@
 # Counterexamples to bipartite \(C_8\) and \(C_{10}\) saturation equalities
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24894222.svg)](https://doi.org/10.5281/zenodo.24894222)
+
 Author: [thriller1982](https://github.com/thriller1982) · [GitHub repository](https://github.com/thriller1982/bipartite-cycle-saturation-disproof) · [v1.0.0 release](https://github.com/thriller1982/bipartite-cycle-saturation-disproof/releases/tag/v1.0.0)
 
 Two Lean 4.14.0 kernel-checked theorems (Init only, --trust=0) refute the proposed complete bipartite saturation equalities for the eight- and ten-cycle. A separate optional computation checks graphs with at most 14 edges in K(6,6); it is not a Lean theorem.
@@ -30,3 +32,7 @@ For PDF reproduction use XeLaTeX twice per source; Chinese requires xeCJK and Si
     xelatex --disable-installer -no-shell-escape -interaction=nonstopmode -halt-on-error -file-line-error -output-directory=.paper-build paper-zh.tex
 
 Code: MIT (LICENSE). Papers and project documentation: CC BY 4.0 (LICENSE-DATA).
+
+## Citation
+
+Cite the v1.0.0 source code and bilingual papers using the Zenodo version DOI [10.5281/zenodo.24894222](https://doi.org/10.5281/zenodo.24894222).
