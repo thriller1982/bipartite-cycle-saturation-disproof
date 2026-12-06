@@ -1,0 +1,32 @@
+# Counterexamples to bipartite \(C_8\) and \(C_{10}\) saturation equalities
+
+Author: [thriller1982](https://github.com/thriller1982) · [GitHub repository](https://github.com/thriller1982/bipartite-cycle-saturation-disproof) · [v1.0.0 release](https://github.com/thriller1982/bipartite-cycle-saturation-disproof/releases/tag/v1.0.0)
+
+Two Lean 4.14.0 kernel-checked theorems (Init only, --trust=0) refute the proposed complete bipartite saturation equalities for the eight- and ten-cycle. A separate optional computation checks graphs with at most 14 edges in K(6,6); it is not a Lean theorem.
+
+| Forbidden cycle | Host | Number of edges in the constructed spanning saturated subgraph | Equality predicted in Conjecture 6.2 |
+|---|---|---:|---:|
+| \(C_8\) | \(K_{n_1,n_2}\), \(n_1,n_2\ge6\) | \(n_1+n_2+3\) | \(n_1+n_2+5\) |
+| \(C_{10}\) | \(K_{n_1,n_2}\), \(n_1,n_2\ge7\) | \(n_1+n_2+7\) | \(n_1+n_2+11\) |
+
+Both existence results refute equality in [Xu–He–Lu, arXiv:2410.11194v2, Conjecture 6.2](https://arxiv.org/pdf/2410.11194v2) at the indicated lengths; their Theorem 1.1 remains a valid upper bound. These are not exact minimum theorems. See [English PDF](paper-en.pdf), [中文论文](paper-zh.pdf), and [independent review](REVIEW.md).
+
+## Clean verification
+
+From a PowerShell 7 prompt here, run:
+
+    .\verify.ps1 -Clean
+
+The script uses the adjacent Enter-Lean.ps1 when present (or Lean 4.14.0 on PATH), and accepts -LeanSetup and -Python. It compiles each module directly under -j1 -M1024 --trust=0, rejects forbidden source constructs and external imports, audits the declarations, and runs an independent Python 3 standard-library checker. It waits for another Lean invocation to finish instead of terminating it. Peak working sets and logs go under .build-logs. The only underlying Lean library is Init.
+
+- Each of C8/ and C10/ has Model, Seed, Core, Leaf and Main modules for the host, explicit path witnesses, structural cycle exclusion, leaf cloning, and the full-range construction. Entry points: C8.c8_saturation_disproof and C10.c10_saturation_disproof.
+- Audit.lean covers both full-range results and individually checks dependency reports for all 21 seven-edge and 28 nine-edge path proofs.
+- check.py independently checks the seed data and a selection of grown graphs; optional-check.cjs preserves the separate exhaustive search at up to 14 edges for \(K_{6,6}\). That lower-bound computation is not a Lean theorem and is not run by the default verification.
+- BUILD-RESULTS.md: observed compiler, independent test and PDF verification. SHA256SUMS.txt: digests of the deliverables, not temporary outputs.
+
+For PDF reproduction use XeLaTeX twice per source; Chinese requires xeCJK and SimSun. For example, after creating .paper-build:
+
+    xelatex --disable-installer -no-shell-escape -interaction=nonstopmode -halt-on-error -file-line-error -output-directory=.paper-build paper-en.tex
+    xelatex --disable-installer -no-shell-escape -interaction=nonstopmode -halt-on-error -file-line-error -output-directory=.paper-build paper-zh.tex
+
+Code: MIT (LICENSE). Papers and project documentation: CC BY 4.0 (LICENSE-DATA).

@@ -1,0 +1,167 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,fontspec}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Counterexamples for eight- and ten-cycle saturation in complete bipartite graphs},pdfauthor={thriller1982}}
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries Eight- and ten-cycle saturation\\[3pt] in complete bipartite graphs\par}
+  \vspace{9pt}
+  \href{https://github.com/thriller1982}{\texttt{thriller1982}}
+\end{center}
+\begin{abstract}
+We construct spanning saturated subgraphs of $K_{n_1,n_2}$ with $n_1+n_2+3$ edges for $C_8$ when $n_1,n_2\ge6$, and with $n_1+n_2+7$ edges for $C_{10}$ when $n_1,n_2\ge7$. Separate seeds have fifteen and twenty-one edges. Structural cycle exclusions, explicit path witnesses and leaf cloning disprove the $\ell=4$ and $\ell=5$ cases of Xu, He and Lu's Conjecture~6.2 throughout their claimed ranges.
+\end{abstract}
+
+\section{Setting and statement}
+An $F$-saturated spanning subgraph $H$ of a host $G$ is $F$-free and has the property that $H+e$ contains $F$ for every $e\in E(G)\setminus E(H)$. The minimum size of such an $H$ is $\operatorname{sat}(G,F)$. Here $G=K_{n_1,n_2}$, so only missing \emph{cross-part} edges are tested. Our $P_8$ is a simple path on eight distinct vertices, with seven edges. In a $C_8$-free graph, adding a missing cross-part edge $xy$ creates an eight-cycle if and only if $H$ has a $P_8$ from $x$ to $y$: cut the new edge from the cycle, or add it to the path.
+
+\textbf{Theorem.} For all $n_1,n_2\ge 6$ there is a spanning $C_8$-saturated
+$H\subseteq K_{n_1,n_2}$ with $|E(H)|=n_1+n_2+3$.
+In particular $\operatorname{sat}(K_{n_1,n_2},C_8)\le n_1+n_2+3$.
+
+\section{The seed is eight-cycle-free}
+Take two disjoint parts $\{a_0,\dots,a_5\}$ and $\{b_0,\dots,b_5\}$, and specify the row neighborhoods (entries denote the subscripts on the right):
+\[
+\begin{array}{c|rrrrrr}
+i &0&1&2&3&4&5\\\hline
+N(a_i)&01234&034&02&01&35&4
+\end{array}
+\]
+Thus $H_{15}$ has $5+3+2+2+2+1=15$ edges.
+
+The leaves $a_5,b_5$ lie on no cycle; neither does $a_4$, since its only neighbors are $b_3,b_5$. Equivalently, $a_5b_4,a_4b_5,a_4b_3$ are bridges, the last separating $\{a_4,b_5\}$ from the core. Any eight-cycle must therefore use all four core left vertices $a_0,a_1,a_2,a_3$. The only two neighbors of $a_2$ are $b_0,b_2$ and the only two of $a_3$ are $b_0,b_1$. Both incident edges at each of those left vertices are forced. Then the core neighborhoods of $b_1,b_2$ force $a_0b_1,a_0b_2$. These six forced edges already form the closed cycle $a_0,b_1,a_3,b_0,a_2,b_2,a_0$. Each of its vertices has its two cycle edges accounted for; a connected simple cycle cannot also contain other vertices. This contradicts length eight.
+
+\clearpage
+\section{A certificate for every missing edge}
+The table has one row for each of the $36-15=21$ missing cross-part edges. In every row all eight vertices are distinct, the endpoints are the given missing pair, and all seven consecutive edges occur in the row neighborhoods in Section~2. Closing the displayed path with the missing edge produces the required eight-cycle. Together with Section~2 this proves that $H_{15}$ is saturated.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Missing edge & Simple path of seven edges\\
+\midrule
+$a_0b_5$ & $a_0\!-\!b_1\!-\!a_3\!-\!b_0\!-\!a_1\!-\!b_3\!-\!a_4\!-\!b_5$ \\
+$a_1b_1$ & $a_1\!-\!b_3\!-\!a_0\!-\!b_2\!-\!a_2\!-\!b_0\!-\!a_3\!-\!b_1$ \\
+$a_1b_2$ & $a_1\!-\!b_3\!-\!a_0\!-\!b_1\!-\!a_3\!-\!b_0\!-\!a_2\!-\!b_2$ \\
+$a_1b_5$ & $a_1\!-\!b_0\!-\!a_2\!-\!b_2\!-\!a_0\!-\!b_3\!-\!a_4\!-\!b_5$ \\
+$a_2b_1$ & $a_2\!-\!b_2\!-\!a_0\!-\!b_3\!-\!a_1\!-\!b_0\!-\!a_3\!-\!b_1$ \\
+$a_2b_3$ & $a_2\!-\!b_2\!-\!a_0\!-\!b_1\!-\!a_3\!-\!b_0\!-\!a_1\!-\!b_3$ \\
+$a_2b_4$ & $a_2\!-\!b_2\!-\!a_0\!-\!b_1\!-\!a_3\!-\!b_0\!-\!a_1\!-\!b_4$ \\
+$a_2b_5$ & $a_2\!-\!b_0\!-\!a_0\!-\!b_4\!-\!a_1\!-\!b_3\!-\!a_4\!-\!b_5$ \\
+$a_3b_2$ & $a_3\!-\!b_1\!-\!a_0\!-\!b_3\!-\!a_1\!-\!b_0\!-\!a_2\!-\!b_2$ \\
+$a_3b_3$ & $a_3\!-\!b_1\!-\!a_0\!-\!b_2\!-\!a_2\!-\!b_0\!-\!a_1\!-\!b_3$ \\
+$a_3b_4$ & $a_3\!-\!b_1\!-\!a_0\!-\!b_2\!-\!a_2\!-\!b_0\!-\!a_1\!-\!b_4$ \\
+$a_3b_5$ & $a_3\!-\!b_0\!-\!a_0\!-\!b_4\!-\!a_1\!-\!b_3\!-\!a_4\!-\!b_5$ \\
+$a_4b_0$ & $a_4\!-\!b_3\!-\!a_1\!-\!b_4\!-\!a_0\!-\!b_1\!-\!a_3\!-\!b_0$ \\
+$a_4b_1$ & $a_4\!-\!b_3\!-\!a_0\!-\!b_2\!-\!a_2\!-\!b_0\!-\!a_3\!-\!b_1$ \\
+$a_4b_2$ & $a_4\!-\!b_3\!-\!a_0\!-\!b_1\!-\!a_3\!-\!b_0\!-\!a_2\!-\!b_2$ \\
+$a_4b_4$ & $a_4\!-\!b_3\!-\!a_0\!-\!b_1\!-\!a_3\!-\!b_0\!-\!a_1\!-\!b_4$ \\
+$a_5b_0$ & $a_5\!-\!b_4\!-\!a_1\!-\!b_3\!-\!a_0\!-\!b_1\!-\!a_3\!-\!b_0$ \\
+$a_5b_1$ & $a_5\!-\!b_4\!-\!a_0\!-\!b_2\!-\!a_2\!-\!b_0\!-\!a_3\!-\!b_1$ \\
+$a_5b_2$ & $a_5\!-\!b_4\!-\!a_0\!-\!b_1\!-\!a_3\!-\!b_0\!-\!a_2\!-\!b_2$ \\
+$a_5b_3$ & $a_5\!-\!b_4\!-\!a_0\!-\!b_1\!-\!a_3\!-\!b_0\!-\!a_1\!-\!b_3$ \\
+$a_5b_5$ & $a_5\!-\!b_4\!-\!a_0\!-\!b_0\!-\!a_1\!-\!b_3\!-\!a_4\!-\!b_5$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Leaf cloning and all part sizes}
+Let $G$ be $C_8$-saturated in a complete bipartite host, and let $x$ be a leaf with unique neighbor $y$. Add a new vertex $x'$ to the part containing $x$ and give it the sole edge $x'y$. It cannot belong to an eight-cycle, so every cycle in the extension was already present. An old missing pair retains its old $P_8$ witness. For a new missing pair $x'z$, we have $z\ne y$, so $xz$ was missing before. Its witness starts with $xy$. Replace its endpoint $x$ by the new vertex $x'$; the path remains simple, has seven edges, and uses only edges of the extension. The same proof works with the parts reversed and with any cycle length $2\ell\ge4$: the witnesses then have $2\ell-1$ edges. Each extension adds one edge.
+
+In $H_{15}$ the leaves $a_5,b_5$ are nonadjacent: their respective neighbors are $b_4,a_4$. Hence neither cloning operation joins any new vertex to the opposite template leaf; both template leaves remain leaves. Clone $a_5$ exactly $n_1-6$ times and $b_5$ exactly $n_2-6$ times. The resulting graph is saturated and has
+\[
+  15+(n_1-6)+(n_2-6)=n_1+n_2+3
+\]
+edges, as claimed.
+
+\clearpage
+\section{A separate twenty-one-edge seed for ten-cycles}
+In $K_{7,7}$, with left and right vertices labelled $a_0,\dots,a_6$ and $b_0,\dots,b_6$, let $H_{21}$ have the following row neighborhoods:
+\[
+\begin{array}{c|rrrrrrr}
+i &0&1&2&3&4&5&6\\\hline
+N(a_i)&046&24&036&056&016&5&013456
+\end{array}
+\]
+It has $3+2+3+3+3+1+6=21$ edges. A simple cycle cannot use the leaves $a_5$ and $b_2$. After removing them, $a_1$ has only one neighbor, $b_4$, and so cannot lie on a cycle either. In the remaining graph every right vertex other than $b_0,b_6$ has degree two and is adjacent to $a_6$. If any such right vertex lies on a cycle, the cycle must use its edge to $a_6$. Since a cycle can use at most two edges at $a_6$, it contains at most two of these degree-two right vertices, and at most four right vertices in total. A ten-cycle needs five distinct right vertices, so none exists.
+
+The following paths prove the saturation of this seed. Each row has ten distinct vertices and uses exactly nine edges of $H_{21}$; the listed endpoints exhaust all $49-21=28$ missing cross-part pairs. The right leaf $b_2$ and left leaf $a_5$ are nonadjacent. By the same leaf-cloning argument, clone them to the desired $n_2,n_1\ge7$. This yields a spanning $C_{10}$-saturated graph with
+\[
+  21+(n_1-7)+(n_2-7)=n_1+n_2+7
+\]
+edges. This is a separate construction, not a ten-cycle property of $H_{15}$.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.01}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Missing edge & Simple path of nine edges\\
+\midrule
+$a_0b_1$ & $a_0\!-\!b_0\!-\!a_2\!-\!b_3\!-\!a_6\!-\!b_5\!-\!a_3\!-\!b_6\!-\!a_4\!-\!b_1$ \\
+$a_0b_2$ & $a_0\!-\!b_0\!-\!a_2\!-\!b_6\!-\!a_3\!-\!b_5\!-\!a_6\!-\!b_4\!-\!a_1\!-\!b_2$ \\
+$a_0b_3$ & $a_0\!-\!b_0\!-\!a_3\!-\!b_5\!-\!a_6\!-\!b_1\!-\!a_4\!-\!b_6\!-\!a_2\!-\!b_3$ \\
+$a_0b_5$ & $a_0\!-\!b_0\!-\!a_2\!-\!b_3\!-\!a_6\!-\!b_1\!-\!a_4\!-\!b_6\!-\!a_3\!-\!b_5$ \\
+$a_1b_0$ & $a_1\!-\!b_4\!-\!a_0\!-\!b_6\!-\!a_2\!-\!b_3\!-\!a_6\!-\!b_1\!-\!a_4\!-\!b_0$ \\
+$a_1b_1$ & $a_1\!-\!b_4\!-\!a_0\!-\!b_0\!-\!a_2\!-\!b_3\!-\!a_6\!-\!b_6\!-\!a_4\!-\!b_1$ \\
+$a_1b_3$ & $a_1\!-\!b_4\!-\!a_0\!-\!b_0\!-\!a_2\!-\!b_6\!-\!a_3\!-\!b_5\!-\!a_6\!-\!b_3$ \\
+$a_1b_5$ & $a_1\!-\!b_4\!-\!a_0\!-\!b_0\!-\!a_2\!-\!b_3\!-\!a_6\!-\!b_6\!-\!a_3\!-\!b_5$ \\
+$a_1b_6$ & $a_1\!-\!b_4\!-\!a_0\!-\!b_0\!-\!a_2\!-\!b_3\!-\!a_6\!-\!b_1\!-\!a_4\!-\!b_6$ \\
+$a_2b_1$ & $a_2\!-\!b_0\!-\!a_0\!-\!b_4\!-\!a_6\!-\!b_5\!-\!a_3\!-\!b_6\!-\!a_4\!-\!b_1$ \\
+$a_2b_2$ & $a_2\!-\!b_0\!-\!a_0\!-\!b_6\!-\!a_3\!-\!b_5\!-\!a_6\!-\!b_4\!-\!a_1\!-\!b_2$ \\
+$a_2b_4$ & $a_2\!-\!b_0\!-\!a_3\!-\!b_5\!-\!a_6\!-\!b_1\!-\!a_4\!-\!b_6\!-\!a_0\!-\!b_4$ \\
+$a_2b_5$ & $a_2\!-\!b_0\!-\!a_0\!-\!b_4\!-\!a_6\!-\!b_1\!-\!a_4\!-\!b_6\!-\!a_3\!-\!b_5$ \\
+$a_3b_1$ & $a_3\!-\!b_0\!-\!a_0\!-\!b_4\!-\!a_6\!-\!b_3\!-\!a_2\!-\!b_6\!-\!a_4\!-\!b_1$ \\
+$a_3b_2$ & $a_3\!-\!b_0\!-\!a_0\!-\!b_6\!-\!a_2\!-\!b_3\!-\!a_6\!-\!b_4\!-\!a_1\!-\!b_2$ \\
+$a_3b_3$ & $a_3\!-\!b_0\!-\!a_0\!-\!b_4\!-\!a_6\!-\!b_1\!-\!a_4\!-\!b_6\!-\!a_2\!-\!b_3$ \\
+$a_3b_4$ & $a_3\!-\!b_0\!-\!a_2\!-\!b_3\!-\!a_6\!-\!b_1\!-\!a_4\!-\!b_6\!-\!a_0\!-\!b_4$ \\
+$a_4b_2$ & $a_4\!-\!b_0\!-\!a_0\!-\!b_6\!-\!a_2\!-\!b_3\!-\!a_6\!-\!b_4\!-\!a_1\!-\!b_2$ \\
+$a_4b_3$ & $a_4\!-\!b_0\!-\!a_0\!-\!b_4\!-\!a_6\!-\!b_5\!-\!a_3\!-\!b_6\!-\!a_2\!-\!b_3$ \\
+$a_4b_4$ & $a_4\!-\!b_0\!-\!a_2\!-\!b_3\!-\!a_6\!-\!b_5\!-\!a_3\!-\!b_6\!-\!a_0\!-\!b_4$ \\
+$a_4b_5$ & $a_4\!-\!b_0\!-\!a_0\!-\!b_4\!-\!a_6\!-\!b_3\!-\!a_2\!-\!b_6\!-\!a_3\!-\!b_5$ \\
+$a_5b_0$ & $a_5\!-\!b_5\!-\!a_3\!-\!b_6\!-\!a_0\!-\!b_4\!-\!a_6\!-\!b_1\!-\!a_4\!-\!b_0$ \\
+$a_5b_1$ & $a_5\!-\!b_5\!-\!a_3\!-\!b_0\!-\!a_0\!-\!b_4\!-\!a_6\!-\!b_6\!-\!a_4\!-\!b_1$ \\
+$a_5b_2$ & $a_5\!-\!b_5\!-\!a_3\!-\!b_0\!-\!a_0\!-\!b_6\!-\!a_6\!-\!b_4\!-\!a_1\!-\!b_2$ \\
+$a_5b_3$ & $a_5\!-\!b_5\!-\!a_3\!-\!b_0\!-\!a_0\!-\!b_4\!-\!a_6\!-\!b_6\!-\!a_2\!-\!b_3$ \\
+$a_5b_4$ & $a_5\!-\!b_5\!-\!a_3\!-\!b_0\!-\!a_0\!-\!b_6\!-\!a_2\!-\!b_3\!-\!a_6\!-\!b_4$ \\
+$a_5b_6$ & $a_5\!-\!b_5\!-\!a_3\!-\!b_0\!-\!a_0\!-\!b_4\!-\!a_6\!-\!b_1\!-\!a_4\!-\!b_6$ \\
+$a_6b_2$ & $a_6\!-\!b_1\!-\!a_4\!-\!b_0\!-\!a_2\!-\!b_6\!-\!a_0\!-\!b_4\!-\!a_1\!-\!b_2$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\section{Relation to the published upper bound}
+Xu, He and Lu's Theorem~1.1 in the public preprint \cite{XHL} gives
+\[
+\operatorname{sat}(K_{n_1,n_2},C_{2\ell})
+ \le n_1+n_2+\ell^2-3\ell+1
+\qquad(\ell\ge 3,\;n_1,n_2\ge\ell+2).
+\]
+Its exact-value statement for $\ell=3$ is separate. Conjecture~6.2 predicts equality in the displayed bound for $\ell\ge 4$ in that range. At $\ell=4$ it predicts $n_1+n_2+5$ rather than our upper bound $n_1+n_2+3$, for all $n_1,n_2\ge6$. At $\ell=5$ it predicts $n_1+n_2+11$ rather than our upper bound $n_1+n_2+7$, for all $n_1,n_2\ge7$. \textbf{Theorem~1.1 is not contradicted; the two conjectured equalities are.} These constructions alone do not determine exact minimum sizes or settle any other $\ell$.
+
+The numbering and mathematical statements above refer to arXiv:2410.11194v2. The journal bibliographic record and public preview were checked; the complete final typeset journal text was not publicly accessible in this check. The follow-up \cite{XHLQ} concerns four-partite $C_4$ saturation (Conjecture~6.3 in the preprint), not these bipartite $C_8$ or $C_{10}$ cases. No earlier disproof was located in the checked public materials; this is a search boundary, not a claim of absolute priority.
+
+\section{Checking the construction}
+The mathematical proofs separate structural exclusions of cycles, finite witness tables, and general leaf extension. In the accompanying Lean 4 models the two parts are distinguished, so injectivity is checked separately on the left and right vertices. Closing the alternating witness paths adds exactly the required final edge. Build and kernel-audit status are recorded separately from the mathematical claims in this article. The project also includes a standard-library checker for independent finite tests.
+
+\begin{thebibliography}{9}
+\bibitem{XHL}
+Y.~Xu, Z.~He and M.~Lu,
+\emph{Partite saturation number of cycles},
+Discrete Math.\ \textbf{349}, no.~3 (2026), 114802.
+\href{https://doi.org/10.1016/j.disc.2025.114802}{DOI};
+\href{https://arxiv.org/abs/2410.11194v2}{public preprint, version~2}.
+\bibitem{XHLQ}
+Y.~Xu, Z.~He, M.~Lu and Y.~Qiu,
+\emph{All minimum $C_4$-saturated multipartite graphs},
+\href{https://arxiv.org/abs/2606.28903}{arXiv:2606.28903} (2026).
+\end{thebibliography}
+\medskip
+\textit{This article is licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.}
+\end{document}
