@@ -1,6 +1,10 @@
-import C10.Seed
-import C10.Core
-import C10.Leaf
+module
+
+public import C10.Seed
+public import C10.Core
+public import C10.Leaf
+
+@[expose] public section
 
 namespace C10
 

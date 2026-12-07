@@ -1,11 +1,10 @@
 [CmdletBinding()]
 param([switch]$Clean, [string]$Python, [string]$LeanSetup)
 $ErrorActionPreference = 'Stop'
-if (-not $LeanSetup) { $LeanSetup = Join-Path (Split-Path -Parent $PSScriptRoot) 'Enter-Lean.ps1' }
-if (Test-Path -LiteralPath $LeanSetup) { . $LeanSetup }
+if ($LeanSetup -and (Test-Path -LiteralPath $LeanSetup)) { . $LeanSetup }
 $lean = (Get-Command lean -CommandType Application -ErrorAction Stop).Source
 $version = & $lean --version
-if ($LASTEXITCODE -ne 0 -or $version -notmatch 'version 4\.14\.0(?:,|\s)') { throw "Expected Lean 4.14.0; found $version" }
+if ($LASTEXITCODE -ne 0 -or $version -notmatch 'version 4\.35\.0-rc2(?:,|\s)') { throw "Expected Lean 4.35.0-rc2; found $version" }
 Write-Host $version
 if (-not $Python) {
     $ordinary = Get-Command python.exe -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
@@ -43,7 +42,7 @@ function Wait-LeanSlot {
         if ($i -eq 0) { Write-Host 'Waiting for an existing Lean process to finish (not terminating it).' }
         Start-Sleep -Seconds 1
     }
-    throw 'Lean is in use, possibly by rainbow-path-six-attack. Retry after it finishes.'
+    throw 'Another Lean process is still running.'
 }
 
 $records = [Collections.Generic.List[string]]::new()
@@ -55,7 +54,7 @@ function Run-Lean([string]$label, [string[]]$argsLean) {
     $s.CreateNoWindow = $true
     $s.RedirectStandardOutput = $true
     $s.RedirectStandardError = $true
-    foreach ($arg in (@('-j1','-M1024','--trust=0') + $argsLean)) {
+    foreach ($arg in (@('-j1','-M1024','--trust=0',"--root=$PSScriptRoot") + $argsLean)) {
         [void]$s.ArgumentList.Add($arg)
     }
     $p = [Diagnostics.Process]::Start($s)
@@ -90,20 +89,24 @@ try {
     $sources = @(Get-ChildItem -LiteralPath @('C8','C10') -Filter '*.lean' -File | Select-Object -ExpandProperty FullName) + @(Join-Path $PSScriptRoot 'Audit.lean')
     $bad = Select-String -LiteralPath $sources -Pattern '\b(sorry|admit|axiom|native_decide|unsafe|partial)\b'
     if ($bad) { throw "Forbidden token: $bad" }
-    $badImports = @(Select-String -LiteralPath $sources -Pattern '^\s*import\b' | Where-Object {
-        $_.Line -notmatch '^\s*import\s+(Init|C(8|10)\.(Model|Seed|Core|Leaf|Main))\s*$'
+    $badImports = @(Select-String -LiteralPath $sources -Pattern '^\s*(?:public\s+)?import\b' | Where-Object {
+        $_.Line -notmatch '^\s*(?:public\s+)?import\s+(Init|C(8|10)\.(Model|Seed|Core|Leaf|Main))\s*$'
     })
     if ($badImports.Count) { throw "Unexpected import: $badImports" }
     if ($Clean) {
         foreach ($module in $modules) {
-            $output = Join-Path $PSScriptRoot "$module.olean"
-            if (Test-Path -LiteralPath $output) { Remove-Item -LiteralPath $output -Force }
+            foreach ($extension in '.olean', '.olean.private', '.olean.server', '.ilean', '.ir', '.ir.sig') {
+                $output = Join-Path $PSScriptRoot "$module$extension"
+                if (Test-Path -LiteralPath $output) { Remove-Item -LiteralPath $output -Force }
+            }
         }
     }
     foreach ($module in $modules) {
-        [void](Run-Lean ($module.Replace('/','-')) @('-o',"$module.olean","$module.lean"))
+        $source = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot "$module.lean"))
+        $output = [IO.Path]::ChangeExtension($source, '.olean')
+        [void](Run-Lean ($module.Replace('/','-')) @('-o', $output, $source))
     }
-    $audit = Run-Lean 'Audit' @('Audit.lean')
+    $audit = Run-Lean 'Audit' @((Join-Path $PSScriptRoot 'Audit.lean'))
     $lines = @($audit.Trim() -split '\r?\n' | Where-Object { $_ -ne '' })
     $expected = @(Select-String -Path Audit.lean -Pattern '^#print axioms ').Count
     if ($lines.Count -ne $expected) { throw "Unexpected audit length $($lines.Count), expected $expected" }

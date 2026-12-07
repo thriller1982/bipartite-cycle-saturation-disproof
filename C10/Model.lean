@@ -1,4 +1,8 @@
-import Init
+module
+
+public import Init
+
+@[expose] public section
 
 namespace C10
 
@@ -11,7 +15,7 @@ instance (g : Edges) (a b : Nat) : Decidable (E g a b) := inferInstanceAs (Decid
 def Bounded (g : Edges) (n m : Nat) : Prop :=
   ∀ a b, E g a b → a<n ∧ b<m
 
-def next (i : Fin 5) : Fin 5 := ⟨(i.val+1)%5, by omega⟩
+def next (i : Fin 5) : Fin 5 := ⟨(i.val+1)%5, Nat.mod_lt _ (Nat.succ_pos 4)⟩
 def prev (i : Fin 5) : Fin 5 := ⟨(i.val+4)%5, by omega⟩
 
 theorem fin5_cases (i : Fin 5) : i=0 ∨ i=1 ∨ i=2 ∨ i=3 ∨ i=4 := by

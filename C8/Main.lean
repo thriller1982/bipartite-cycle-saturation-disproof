@@ -1,6 +1,10 @@
-import C8.Seed
-import C8.Core
-import C8.Leaf
+module
+
+public import C8.Seed
+public import C8.Core
+public import C8.Leaf
+
+@[expose] public section
 
 namespace C8
 

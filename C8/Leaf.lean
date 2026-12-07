@@ -1,4 +1,8 @@
-import C8.Model
+module
+
+public import C8.Model
+
+@[expose] public section
 
 namespace C8
 
@@ -156,11 +160,11 @@ private theorem extendL_witnesses {g : Edges} {n m a b : Nat} (bound : Bounded g
   · intro i
     by_cases h : i = 0
     · subst i
-      simpa only [u',if_pos rfl,fv] using
+      simpa only [u',ite_eq_left rfl,fv] using
         (extendL_edge.mpr (Or.inr ⟨rfl,rfl⟩) : E (extendL g n b) n b)
-    · simpa only [u',if_neg h] using extendL_edge.mpr (Or.inl (eu i))
+    · simpa only [u',ite_eq_right h] using extendL_edge.mpr (Or.inl (eu i))
   · intro i hi
-    simpa only [u',if_neg (next_of_ne_three hi)] using extendL_edge.mpr (Or.inl (ev i hi))
+    simpa only [u',ite_eq_right (next_of_ne_three hi)] using extendL_edge.mpr (Or.inl (ev i hi))
 
 private theorem extendR_witnesses {g : Edges} {n m a b : Nat} (bound : Bounded g n m)
     (wit : Witnesses g n m) (leaf : RightLeaf g b a) : Witnesses (extendR g m a) n (m+1) := by
@@ -180,11 +184,11 @@ private theorem extendR_witnesses {g : Edges} {n m a b : Nat} (bound : Bounded g
   · intro i
     by_cases h : i = 3
     · subst i
-      simpa only [v',if_pos rfl,fu] using
+      simpa only [v',ite_eq_left rfl,fu] using
         (extendR_edge.mpr (Or.inr ⟨rfl,rfl⟩) : E (extendR g m a) a m)
-    · simpa only [v',if_neg h] using extendR_edge.mpr (Or.inl (eu i))
+    · simpa only [v',ite_eq_right h] using extendR_edge.mpr (Or.inl (eu i))
   · intro i hi
-    simpa only [v',if_neg hi] using extendR_edge.mpr (Or.inl (ev i hi))
+    simpa only [v',ite_eq_right hi] using extendR_edge.mpr (Or.inl (ev i hi))
 
 /-- Add one new left vertex as a copy of an existing left leaf. -/
 theorem extendL_valid {g : Edges} {n m a b : Nat} (bound : Bounded g n m)

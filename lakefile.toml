@@ -1,0 +1,21 @@
+name = "bipartite-cycle-saturation-disproof"
+version = "1.0.0"
+moreLeanArgs = ["-j1", "-M1024", "--trust=0"]
+defaultTargets = ["C8", "C10", "Challenge", "Solution", "Audit"]
+
+[[lean_lib]]
+name = "C8"
+roots = ["C8.Core", "C8.Leaf", "C8.Main", "C8.Model", "C8.Seed"]
+
+[[lean_lib]]
+name = "C10"
+roots = ["C10.Core", "C10.Leaf", "C10.Main", "C10.Model", "C10.Seed"]
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "Audit"

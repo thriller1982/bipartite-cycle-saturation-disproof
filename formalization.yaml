@@ -1,0 +1,83 @@
+version: "v0.4"
+project:
+  name: Counterexamples to bipartite C₈ and C₁₀ saturation equalities
+  description: >-
+    Complete bipartite hosts with both parts of size at least 6 admit a
+    spanning C₈-saturated subgraph with n+m+3 edges. With both parts of
+    size at least 7 they admit a spanning C₁₀-saturated subgraph with
+    n+m+7 edges. These constructions refute the proposed equalities at
+    the two lengths throughout their conjectured ranges. The proofs
+    exclude the specified cycle in the seed graphs and certify paths
+    that close to cycles after any missing cross edge is added.
+  authors:
+    - name: thriller1982
+      github: thriller1982
+      orcid: "0009-0005-9968-512X"
+  license: MIT
+  responsible_maintainers: [thriller1982]
+classification:
+  arxiv: [math.CO]
+  msc2020: ["05C35", "05C38"]
+sources:
+  - title: Counterexamples to bipartite C₈ and C₁₀ saturation equalities
+    authors: [thriller1982]
+    id: "10.5281/zenodo.24894222"
+    location: "https://doi.org/10.5281/zenodo.24894222"
+    type: paper
+    relationship: formalizes
+    note: The archived English and Chinese manuscripts accompanied the original Lean proofs.
+  - title: Partite saturation number of cycles
+    id: "arXiv:2410.11194v2"
+    location: "https://doi.org/10.1016/j.disc.2025.114802"
+    type: paper
+    relationship: background
+    note: >-
+      The numbering and statements are taken from the public preprint v2.
+      The two counterexamples concern equality in Conjecture 6.2.
+      Theorem 1.1 remains a valid upper bound.
+related_formalizations:
+  - id: "https://github.com/thriller1982/bipartite-cycle-saturation-disproof/tree/f29af4daa5c37e52dafa6246fdadd3527428e655"
+    relationship: builds-on
+    note: The Lean 4.14.0 release of the same proof development.
+status:
+  scope: >-
+    The two Lean theorems prove existence at the stated edge counts and
+    strict inequalities against the conjectured counts. Their scope is
+    ordinary non-induced bipartite cycle saturation. The exact saturation
+    minima and the optional finite search for K(6,6) are outside the
+    formalized scope.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: [GPT-6]
+      framework: OpenAI Codex
+      tool_setup: Lean port, Challenge extraction, metadata preparation, and verification.
+  notes: >-
+    This entry identifies the model used for the Palomar port. The archived
+    release does not provide a model-level automation record for the original
+    mathematical development. Its independent Python verification and optional
+    JavaScript enumeration are documented separately from the Lean proofs.
+fidelity:
+  divergences: >-
+    The port preserves the original graph model, host size hypotheses,
+    named statements and edge counts. The review cites the preprint by exact
+    version because it did not inspect the full subscription journal text.
+review:
+  status: self-assessed
+  notes: >-
+    The release records internal mathematical and literature review plus
+    independent programmatic checks. It does not record formal human peer review.
+alignment:
+  namespace: C8 and C10
+  statements:
+    - source: Counterexample to Conjecture 6.2 at length 8
+      lean: C8.c8_saturation_disproof
+      module: Solution
+      status: proved
+    - source: Counterexample to Conjecture 6.2 at length 10
+      lean: C10.c10_saturation_disproof
+      module: Solution
+      status: proved

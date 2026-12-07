@@ -1,7 +1,11 @@
 .build-logs/
 .paper-build/
 *.olean
+*.olean.private
+*.olean.server
 *.ilean
+*.ir
+*.ir.sig
 *.aux
 *.log
 *.out

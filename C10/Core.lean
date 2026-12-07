@@ -1,4 +1,8 @@
-import C10.Seed
+module
+
+public import C10.Seed
+
+@[expose] public section
 
 namespace C10
 

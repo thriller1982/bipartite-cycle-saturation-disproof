@@ -1,4 +1,8 @@
-import C8.Model
+module
+
+public import C8.Model
+
+@[expose] public section
 
 namespace C8
 

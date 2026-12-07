@@ -1,4 +1,8 @@
-import C8.Seed
+module
+
+public import C8.Seed
+
+@[expose] public section
 
 namespace C8
 

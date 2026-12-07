@@ -1,4 +1,8 @@
-import C10.Model
+module
+
+public import C10.Model
+
+@[expose] public section
 
 namespace C10
 
@@ -45,7 +49,7 @@ private theorem quintDistinct (a b c d e : Nat)
   rcases fin5_cases i with rfl | rfl | rfl | rfl | rfl <;>
     rcases fin5_cases j with rfl | rfl | rfl | rfl | rfl <;>
     intro he
-  all_goals first | rfl | simp [quint,hab,hac,had,hae,hbc,hbd,hbe,hcd,hce,hde,
+  all_goals first | rfl | simp [quint, show (3 : Fin 5).val = 3 from rfl, hab,hac,had,hae,hbc,hbd,hbe,hcd,hce,hde,
     Ne.symm hab,Ne.symm hac,Ne.symm had,Ne.symm hae,Ne.symm hbc,Ne.symm hbd,Ne.symm hbe,Ne.symm hcd,Ne.symm hce,Ne.symm hde] at he
 
 private theorem checkedPath (a p b q c r d s e t : Nat)
