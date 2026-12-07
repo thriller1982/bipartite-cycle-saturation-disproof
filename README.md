@@ -33,7 +33,14 @@ For PDF reproduction use XeLaTeX twice per source; Chinese requires xeCJK and Si
     xelatex --disable-installer -no-shell-escape -interaction=nonstopmode -halt-on-error -file-line-error -output-directory=.paper-build paper-en.tex
     xelatex --disable-installer -no-shell-escape -interaction=nonstopmode -halt-on-error -file-line-error -output-directory=.paper-build paper-zh.tex
 
-Code: MIT (LICENSE). Papers and project documentation: CC BY 4.0 (LICENSE-DATA).
+## License
+
+The first-party source code, original documentation, manuscripts (TeX), and PDFs in this `palomar` submission snapshot are licensed under the root [MIT License](LICENSE). The historical `v1.0.0` and Zenodo archives retain their original release notices.
+
+### Third-party material
+
+- `paper-en.pdf` and `paper-zh.pdf` contain subsets of Latin Modern fonts under the [GUST Font License](https://ctan.org/pkg/lm) and Computer Modern fonts from AMS Fonts under the [SIL Open Font License 1.1](https://ctan.org/tex-archive/fonts/amsfonts).
+- `paper-zh.pdf` also embeds a SimSun subset under the [Windows font document-embedding terms](https://learn.microsoft.com/en-us/typography/fonts/font-faq).
 
 ## Citation
 
